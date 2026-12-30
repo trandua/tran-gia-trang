@@ -1,0 +1,36 @@
+{
+ "name": "Trần Gia Trang",
+ "short_name": "Trần Gia Trang",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0e6172",
+ "theme_color": "#0e6172",
+ "icons": [
+  {
+   "src": "img/icon-192.png?h=35dc34e0f2",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-192.png?h=35dc34e0f2",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "img/icon-512.png?h=aca7429368",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-512.png?h=aca7429368",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
