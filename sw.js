@@ -2,10 +2,10 @@
    Mỗi file có mã băm nội dung. Bản mới chỉ tải những file có mã đã đổi, phần còn lại dùng lại từ máy.
    Danh sách bên dưới do tools/cap-nhat.py ghi, không sửa tay. */
 /*DANH-SACH*/const CORE={
- "index.html": "c42bc1214f",
+ "index.html": "33eef8a5b7",
  "manifest.webmanifest": "b26125a21e",
  "css/fonts.css": "79bfbcf265",
- "css/style.css": "1ae2209c3a",
+ "css/style.css": "ef4733ed54",
  "js/adv.js": "59a1d8e650",
  "js/adv3.js": "c4f59421b1",
  "js/art.js": "a05712f313",
@@ -23,7 +23,7 @@
  "js/games.js": "fdc2007def",
  "js/lib/three.min.js": "e2ffd4dfc1",
  "js/loader.js": "bae3ad3625",
- "js/main.js": "c42bb01222",
+ "js/main.js": "87b2a98878",
  "js/math.js": "4a1887b895",
  "js/sd_data.js": "b131f2f55b",
  "js/sd_map.js": "e2e4714595",
