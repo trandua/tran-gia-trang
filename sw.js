@@ -2,10 +2,10 @@
    Mỗi file có mã băm nội dung. Bản mới chỉ tải những file có mã đã đổi, phần còn lại dùng lại từ máy.
    Danh sách bên dưới do tools/cap-nhat.py ghi, không sửa tay. */
 /*DANH-SACH*/const CORE={
- "index.html": "33eef8a5b7",
+ "index.html": "ce35151817",
  "manifest.webmanifest": "b26125a21e",
  "css/fonts.css": "79bfbcf265",
- "css/style.css": "ef4733ed54",
+ "css/style.css": "29b30b05f1",
  "js/adv.js": "59a1d8e650",
  "js/adv3.js": "c4f59421b1",
  "js/art.js": "a05712f313",

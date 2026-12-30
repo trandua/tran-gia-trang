@@ -321,3 +321,4 @@ body:has(.hp.b) #toast.on{transform:translate(-50%,calc(50dvh - 64px))}
 .fam .tile{grid-auto-flow:column;justify-content:center;gap:8px}.fam .pet{width:52px}
 @media(max-width:600px) and (orientation:portrait){.title .who{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,360px)}.title .who .card{width:auto;display:grid;grid-template-columns:44px 1fr;gap:0 8px;align-content:center;align-items:center;justify-items:start;text-align:left;padding:5px 8px;min-height:62px}.title .who .pet{width:44px;grid-row:1/span 2}.title .who .card>:not(.pet){grid-column:2}.title .who .card:only-child{grid-column:1/-1;justify-self:center}}
 .fam .tile:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:600px) and (orientation:portrait){.title .who .card>b:last-child{grid-row:1/span 2}}
