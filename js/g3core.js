@@ -165,8 +165,9 @@ G3.tune=function(ms){if(ms>400)return;this.av=(this.av||16)*.95+ms*.05;if(this.f
 G3.project=function(v,out){if(!this.sc)return Object.assign(out||{},{x:0,y:0,z:0});const[x,y,w,h]=this.rect();const p=this._p||(this._p=new THREE.Vector3());p.copy(v).project(this.sc.cam);out=out||{};out.x=x+(p.x*.5+.5)*w;out.y=y+(.5-p.y*.5)*h;out.z=p.z;return out};
 /* ---------- Ảnh thu nhỏ của mô hình 3D cho các thẻ và cửa sổ ---------- */
 const TH={};G3.tq=[];
-G3.thumb=function(key,cls,label=''){return`<img class="${cls}" data-th="${key}" alt="${label}" ${TH[key]?`src="${TH[key]}"`:`src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E" data-w="1"`} draggable="false">`};
-G3.thumbs=function(){if((this.fr&3)!=0)return;const L=[...document.querySelectorAll('.top img[data-w]'),...document.querySelectorAll('img[data-w]')];if(!L.length)return;const t0=performance.now();for(const i of L){const k=i.dataset.th;if(!TH[k]){if(performance.now()-t0>14)return;TH[k]=this.shot(k)}i.removeAttribute('data-w');i.src=TH[k]}};
+/* vẽ lên canvas thay vì <img src="data:...">: bộ chặn quảng cáo của vài trình duyệt nhận nhầm chuỗi mã ảnh rồi ẩn cả nút */
+G3.thumb=function(key,cls,label=''){return`<canvas class="${cls}" data-th="${key}" width="256" height="270" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}></canvas>`};
+G3.thumbs=function(){const L=[...document.querySelectorAll('canvas[data-th]')].filter(i=>!i._d);if(!L.length)return;const t0=performance.now(),dr=i=>{i._d=1;i.getContext('2d').drawImage(TH[i.dataset.th],0,0)};for(const i of L)if(TH[i.dataset.th])dr(i);if(this.fr&3)return;for(const i of L){if(i._d)continue;const k=i.dataset.th;if(!TH[k]){if(performance.now()-t0>14)return;TH[k]=this.shot(k)}dr(i)}};
 G3.shot=function(key){const[k,a,b,c,d,e]=key.split(':');if(!this.tr){this.tr=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});this.tr.outputColorSpace=THREE.LinearSRGBColorSpace;this.tr.setSize(256,270,false);this.tr.setClearColor(0,0);this.tr.domElement.addEventListener('webglcontextlost',()=>{this.tr=null})}
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,256/270,.1,60);let o;const fg=U.fog.value,sf=U.soft.value,am=U.amb.value;U.soft.value=0;U.amb.value=new THREE.Vector3(.58,.64,.80);U.fog.value=new Float32Array([500,900]);
   if(k=='p'){o=pet3(a,+b,{hat:d||'',shiny:e=='1'});o.mood(c||'happy');o.tick(0,.6);o.g.rotation.y=-.38;cam.position.set(0,2.2,(d||+b>1?10.2:9));cam.lookAt(0,d||+b>1?1.85:1.6,0)}
@@ -174,4 +175,4 @@ G3.shot=function(key){const[k,a,b,c,d,e]=key.split(':');if(!this.tr){this.tr=new
   else if(k=='k'){o=hero3(+a);o.tick(0,.6);o.mood('joy');noOut(o.g);o.g.rotation.y=-.3;cam.position.set(0,1.7,6.6);cam.lookAt(0,1.3,0)}
   else if(k=='e'){o={g:egg3(a,b=='1')};cam.position.set(0,1.6,6.2);cam.lookAt(0,1.12,0)}
   else if(k=='d'){o={g:decor3(a)};const bg=['castle','ferris-wheel','carousel-horse','roller-coaster','hut'].includes(a)?1.38:1;cam.position.set(2.2*bg,3*bg,7.4*bg);cam.lookAt(0,bg>1?1.5:1.05,0)}
-  sc.add(o.g);this.tr.render(sc,cam);U.fog.value=fg;U.soft.value=sf;U.amb.value=am;const u=this.tr.domElement.toDataURL('image/webp',.9);sc.traverse(x=>{if(x.geometry&&!x.geometry.keep)x.geometry.dispose()});return u};
+  sc.add(o.g);this.tr.render(sc,cam);U.fog.value=fg;U.soft.value=sf;U.amb.value=am;const u=document.createElement('canvas');u.width=256;u.height=270;u.getContext('2d').drawImage(this.tr.domElement,0,0);sc.traverse(x=>{if(x.geometry&&!x.geometry.keep)x.geometry.dispose()});return u};

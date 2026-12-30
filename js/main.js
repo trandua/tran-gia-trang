@@ -27,11 +27,14 @@ const nextGoal=()=>{const k=nextNode(),i=k%10,x=P.pets.filter(y=>P.team.includes
 const power=s=>{const v=Math.max(1,Math.round(P[s].th*6)+1);P.best[s]=Math.max(P.best[s]||0,v);return P.best[s]};
 
 /* ---------- Màn mở đầu, hồ sơ ---------- */
+/* nút người chơi lỡ bị tiện ích của trình duyệt ẩn thì cho hiện lại */
+function unhide(s){for(const t of[300,1500,4000])setTimeout(()=>$$(s).forEach(b=>{if(getComputedStyle(b).display=='none'){b.hidden=false;b.style.setProperty('display','grid','important')}}),t)}
 function title(){
   Snd.stop();const D=Store.db,has=D.players.length;
   const a=UI.show(`<div class="title">${G3.on?'':scene(0)}<div class="in"><h1 class="logo">Trần Gia Trang</h1>${has?'<i></i>':'<div class="sub">Phiêu lưu cùng Toán và tiếng Anh, từ 4 đến 14 tuổi</div>'}${G3.on?'<div class="gapf"></div>':`<div class="trio">${pet('meochop',2)}${pet('tilua',3)}${pet('echsen',2)}</div>`}
   ${has?`<div class="who">${D.players.map(p=>`<button class="card" data-p="${p.id}">${G3.on&&p.hero>=0?G3.thumb('k:'+p.hero,'pet'):p.pets[0]?pet(p.team[0],stageOf(p.pets.find(x=>x.s==p.team[0])),{hat:p.hats[p.team[0]]}):pet('mammam',1)}<b style="font-size:20px">${esc(p.name)}</b>${p.full?`<small>${esc(p.full)}</small>`:''}</button>`).join('')}</div>`:''}
   <div class="row center"><button class="btn ${has?'w sm':''}" data-new ${has?'':'style="font-size:27px;padding:14px 46px 16px"'}>${has?'Thêm người chơi':'Bắt đầu chơi'}</button><button class="btn w sm" data-par>${ic('gear')} Phụ huynh</button></div>${Store.ok?'':'<div class="sub">Trình duyệt đang chặn lưu dữ liệu, tiến bộ sẽ mất khi đóng trang.</div>'}</div></div>`);
+  unhide('.title .who .card');
   if(G3.on){const t=$('.title',a);requestAnimationFrame(()=>setTimeout(()=>t.isConnected&&G3.title(t),20))}
   a.onclick=e=>{const b=e.target.closest('button');if(!b)return;Snd.wake();Snd.play('tap');if('new'in b.dataset)whoAmI();else if('par'in b.dataset)parents();else if(b.dataset.p)enter(b.dataset.p)};
 }
@@ -52,7 +55,7 @@ function famAdd(x){const a=clamp(+x.a||(x.sd?12:7),4,14),p=newPlayer(String(x.n)
 /* tên gợi ý khi thêm người chơi; sd = có thêm môn Sử Địa; các tên khác được hỏi tuổi một lần */
 const FAM=[{n:'Quang Bảo',sd:1,g:0,h:4},{n:'Bông',g:1,h:1},{n:'Khoai',g:0,h:0},{n:'Su',g:0,h:2}];
 async function whoAmI(){const nm=s=>String(s||'').trim().toLowerCase(),L=FAM.filter(x=>!Store.db.players.some(p=>nm(p.name)==nm(x.n)));if(!L.length)return create();
-  setTimeout(()=>Voice.say('Bạn tên gì? Bạn mấy tuổi?','vi'),400);const r=await UI.modal(`<h2>Bạn tên gì?</h2><div class="fam">${L.map((x,i)=>`<button class="tile on" data-r="${i+1}">${G3.on?G3.thumb('k:'+x.h,'pet'):''}<b>${x.n}</b></button>`).join('')}</div><button class="btn w" data-r="other">Tên khác</button>`);
+  setTimeout(()=>Voice.say('Bạn tên gì? Bạn mấy tuổi?','vi'),400);const r=await UI.modal(`<h2>Bạn tên gì?</h2><div class="fam">${L.map((x,i)=>`<button class="tile on" data-r="${i+1}">${G3.on?G3.thumb('k:'+x.h,'pet'):''}<b>${x.n}</b></button>`).join('')}</div><button class="btn w" data-r="other">Tên khác</button>`,{on:()=>unhide('#modal .fam .tile')});
   if(!r)return;if(r=='other')return create(1);const p=famAdd(L[+r-1]);Store.flush();enter(p.id)}
 async function create(quiet){
   let age=null;if(!quiet)setTimeout(()=>Voice.say('Bạn tên gì? Bạn mấy tuổi?','vi'),400);const r=await UI.modal(`<h2>Bạn tên gì?</h2><input type="text" id="nm" maxlength="24" placeholder="Gõ tên vào đây" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Tên của bạn"><h3>Bạn mấy tuổi?</h3><div class="ages">${rng(4,14).map(a=>`<button class="tile" data-a="${a}">${a}</button>`).join('')}</div><button class="btn dis" data-ok>Xong</button>`,{on:(m,done)=>{const c=()=>$('[data-ok]',m).classList.toggle('dis',!(age&&$('#nm').value.trim()));$('#nm').oninput=c;$('#nm').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();$('[data-ok]',m).click()}};m.querySelector('.ages').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;age=+b.dataset.a;$$('.ages .tile',m).forEach(x=>x.classList.toggle('on',x===b));Snd.play('tap');c()};$('[data-ok]',m).onclick=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();Snd.play('bad');return UI.toast('Nhập tên trước nhé!')}if(!age)return UI.toast('Chọn tuổi nữa nhé!');done(v)}}});

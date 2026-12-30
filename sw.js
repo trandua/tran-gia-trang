@@ -2,10 +2,10 @@
    Mỗi file có mã băm nội dung. Bản mới chỉ tải những file có mã đã đổi, phần còn lại dùng lại từ máy.
    Danh sách bên dưới do tools/cap-nhat.py ghi, không sửa tay. */
 /*DANH-SACH*/const CORE={
- "index.html": "ce35151817",
+ "index.html": "b78c0f8223",
  "manifest.webmanifest": "b26125a21e",
  "css/fonts.css": "79bfbcf265",
- "css/style.css": "29b30b05f1",
+ "css/style.css": "8d4966539b",
  "js/adv.js": "59a1d8e650",
  "js/adv3.js": "c4f59421b1",
  "js/art.js": "a05712f313",
@@ -15,7 +15,7 @@
  "js/data_en.js": "6e7bc37f38",
  "js/english.js": "8abaed874c",
  "js/extra.js": "271bc7dbbf",
- "js/g3core.js": "d29133b68a",
+ "js/g3core.js": "feda99a8f3",
  "js/g3fuse.js": "56a467cf0d",
  "js/g3glue.js": "5af0ec0a48",
  "js/g3models.js": "45d6bafd7d",
@@ -23,7 +23,7 @@
  "js/games.js": "fdc2007def",
  "js/lib/three.min.js": "e2ffd4dfc1",
  "js/loader.js": "bae3ad3625",
- "js/main.js": "87b2a98878",
+ "js/main.js": "725416a2cb",
  "js/math.js": "4a1887b895",
  "js/sd_data.js": "b131f2f55b",
  "js/sd_map.js": "e2e4714595",
