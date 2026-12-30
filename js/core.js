@@ -42,11 +42,15 @@ function fixPlayer(p){
   for(const k in o.wd)if(!o.wd[k]||typeof o.wd[k]!='object')delete o.wd[k];
   o.adv={st:0,...obj(p.adv)};o.adv.st=num(o.adv.st,0,0)|0;o.hero=num(p.hero,-1,-1,5)|0;o.coins=num(p.coins,60,0);o.shards=num(p.shards,0,0);o.eggs=num(p.eggs,0,0);o.tower=num(p.tower,0,0);o.wins=num(p.wins,0,0);o.placed=num(p.placed,0,0);o.streak=num(p.streak,0,0);o.cap=num(p.cap,0,0);
   o.focus=['m','e'].includes(p.focus)?p.focus:'both';
+  o.s={th:num(p.s?.th,5,0,10.4),n:num(p.s?.n,0,0)};if(p.sd)o.sd={t:obj(p.sd.t),q:obj(p.sd.q)};else delete o.sd;
+  o.by=num(p.by,(+String(o.created).slice(0,4)||new Date().getFullYear())-age,1990,2100)|0;if(p.full)o.full=String(p.full).slice(0,30);
   const ids=new Set();o.pets=arr(p.pets).filter(x=>x&&PETS[x.s]&&!ids.has(x.s)&&ids.add(x.s)).map(x=>({...x,lv:num(x.lv,1,1,99),xp:num(x.xp,0,0)}));
   o.team=[...new Set(arr(p.team))].filter(i=>ids.has(i)).slice(0,3);if(!o.team.length&&o.pets.length)o.team=[o.pets[0].s];
   return o;
 }
 const save=()=>Store.save();
+/* lớp đang học: vào lớp 1 năm tròn 6 tuổi, năm học mới tính từ tháng 8 */
+const namHoc=()=>{const d=new Date();return d.getFullYear()-(d.getMonth()<7?1:0)}, lopOf=p=>namHoc()-p.by-5, lopT=l=>l<1?'Mầm non':l>12?'Đã lớn':'Lớp '+l;
 
 /* ---------- Động cơ thích ứng ----------
    Mô hình Elo/IRT: mỗi môn có năng lực th (0 = 4 tuổi, 10 = lớp 9), mỗi kỹ năng có độ lệch riêng o.
@@ -126,7 +130,7 @@ const Engine={
     // chống nản, chống chán trong lượt chơi
     if(S_){this.run.right++;this.run.wrong=0;if(this.run.boost<0)this.run.boost=Math.min(0,this.run.boost+.25);if(this.run.right>=6){this.run.boost=Math.min(.5,this.run.boost+.15)}}
     else{this.run.wrong++;this.run.right=0;this.run.boost=Math.min(0,this.run.boost);if(this.run.wrong>=2)this.run.boost=Math.max(-1.5,this.run.boost-.6)}
-    const D=dayLog(); D.q++; D[s.sub]++; if(S_){D.ok++;D[s.sub+'k']=(D[s.sub+'k']||0)+1} Quests.hit('q'+s.sub,S_); save();
+    const D=dayLog(); D.q++; D[s.sub]=(D[s.sub]||0)+1;if(s.sub=='s'&&opt.q)sdMark(opt.q,S_); if(S_){D.ok++;D[s.sub+'k']=(D[s.sub+'k']||0)+1} Quests.hit('q'+s.sub,S_); save();
   },
   mastery(id){const st=P.sk[id],s=SK[id];if(!st||!st.n)return P[s.sub].th>s.hi+1?.9:0;const a=this.ability(id);const lv=clamp((a-s.lo+.3)/(s.hi-s.lo+.3),0,1);const acc=st.h.reduce((x,y)=>x+y,0)/st.h.length;return clamp(lv*.6+acc*.4,0,1)*Math.min(1,.4+st.n*.1)},
 };

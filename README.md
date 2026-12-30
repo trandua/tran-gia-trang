@@ -12,6 +12,8 @@ Chơi tại: https://trandua.github.io/tran-gia-trang/
 | `css/style.css`, `css/fonts.css` | Giao diện, phông chữ |
 | `js/math.js` | Câu hỏi Toán |
 | `js/english.js`, `js/data_en.js` | Câu hỏi tiếng Anh, bảng từ vựng |
+| `js/sd_data.js` | Bài học và câu hỏi Lịch sử, Địa lí lớp 7 (kèm phần ôn lớp 6) |
+| `js/sudia.js`, `js/sd_map.js` | Màn Sử Địa, bản đồ thế giới (rút gọn từ Natural Earth) |
 | `js/core.js` | Lưu tiến bộ, đo trình độ, chỉnh độ khó |
 | `js/adv.js`, `js/adv3.js` | Phiêu lưu: luật chơi và điều khiển, thế giới 3D |
 | `js/g3core.js`, `js/g3fuse.js` | Dựng hình 3D, shader, hàn khối |

@@ -5,7 +5,9 @@ const advShift=()=>{const s=advStage();return s<3?(P.age<7?-.5:-1):s<8?-.6:-.3};
 const POW=[['mag','Nam châm','magnet','Hút ngọc từ xa'],['spd','Giày gió','running-shoe','Chạy nhanh hơn'],['help','Kính thần','magnifying-glass-tilted-left','Bớt một đáp án sai'],['x2','Ngọc đôi','gem-stone','Mỗi viên ngọc tính hai'],['jmp','Lò xo','kangaroo','Nhảy cao gấp đôi']];
 const advStage=()=>P.adv.st, optLen=q=>Math.max(...[q.a,...q.w].map(x=>/<svg|class="(paint|objs)/.test(x)?4:strip(x).replace(/&[a-z#0-9]+;/g,'x').trim().length));
 /* chọn câu hỏi hợp để đem đi khắp đảo: đáp án ngắn, đề ngắn */
-function advQ(sub,max=11){for(let i=0;i<24;i++){const q=Engine.make({sub,shift:advShift(),filter:s=>!ADV_BAN.has(s.id)});if(!q)return null;if(optLen(q)<=max&&strip(q.p).trim().length<150&&!q.vlong)return q}return Engine.make({sub:'m',shift:advShift(),filter:s=>['add10','sub10','count','add20','mul','intadd','order'].includes(s.id)})}
+/* bé có học Sử Địa: khoảng một phần ba số câu lấy từ những bài đã học */
+const advSub=()=>P.sd&&sdDone().length&&Math.random()<.34?'s':Engine.subject();
+function advQ(sub,max=11){if(sub=='s')max=17;for(let i=0;i<24;i++){const q=Engine.make({sub,shift:advShift(),filter:s=>!ADV_BAN.has(s.id)&&(s.sub!='s'||!!P.sd.t[s.id.slice(3)])});if(!q)return null;if(optLen(q)<=max&&strip(q.p).trim().length<150&&!q.vlong)return q}return Engine.make({sub:'m',shift:advShift(),filter:s=>['add10','sub10','count','add20','mul','intadd','order'].includes(s.id)})}
 const qFill=q=>{const a=`<b class="ans">${q.a}</b>`;return/<u>\?<\/u>/.test(q.p)?q.p.replace(/<u>\?<\/u>/,a):/= \?/.test(q.p)?q.p.replace('= ?','= '+a):a};
 
 /* linh thú nhỏ trên màn hình: ít mặt hơn, nhìn không khác */
@@ -138,9 +140,9 @@ async function adventure(){
   const monster=async(ctr,dx,dz,s,i,boss)=>{const M=S.put(munch3(i,boss),ctr.x+dx,ctr.z+dz,.01,0);M.S=s;const t0=S.T;OB.push([ctr.x+dx,ctr.z+dz,1.0*s]);await until(()=>{const k=Math.min(1,(S.T-t0)/.5);M.g.scale.setScalar(s*Math.max(.01,k<1?k*(1.7-.7*k):1));return k>=1});M.g.rotation.y=Math.atan2(h.x-M.g.position.x,h.z-M.g.position.z)*.4;return M};
   const Z={
     async feed(ctr){const n=first?1:2,Ms=[];for(let i=0;i<n;i++)Ms.push(await monster(ctr,n==1?0:i?2.5:-2.3,-3.1,.92,st+i+zone*2,0));if(first||yg)say(tch?'Bạn quái vật đói bụng quá! Chạm vào đáp án đúng nhé!':'Bạn quái vật đói bụng quá! Mang đáp án đúng cho bạn ấy ăn nhé!');if(first)banner(tch?'Chạm vào đáp án đúng để cho Bụng Tròn ăn!':'Mang đáp án đúng cho Bụng Tròn ăn nhé!','tip',4200);if(first)await wait(yg?3.6:1.4);
-      for(let i=0;i<n;i++){const q=advQ(first?(P.focus=='e'?'e':'m'):Engine.subject());await feed(q,Ms[i],ctr);await free(Ms[i]);out(Ms[i])}},
+      for(let i=0;i<n;i++){const q=advQ(first?(P.focus=='e'?'e':'m'):advSub());await feed(q,Ms[i],ctr);await free(Ms[i]);out(Ms[i])}},
     async boss(ctr){const M=await monster(ctr,0,-3.4,1.6,st+2,1);S.shk=.5;Snd.play('hit');banner('Bụng Tròn khổng lồ!','bp',1800);if(yg||first)say('Bụng tròn khổng lồ! Cho bạn ấy ăn thật no nhé!');await wait(1.6);const n=first?2:yg?3:4;const bar=label(rng(1,n).map(()=>'<i></i>').join(''),'bar',()=>[M.g.position.x,6.0,M.g.position.z]);bar.edge=1;
-      for(let i=0;i<n;i++){await feed(advQ(Engine.subject()),M,ctr,1);$$('i',bar.e)[i].className='on';M.fat+=.05}unl(bar);await free(M,2);rain(ctr.x,ctr.z,18);UI.confetti(60)},
+      for(let i=0;i<n;i++){await feed(advQ(advSub()),M,ctr,1);$$('i',bar.e)[i].className='on';M.fat+=.05}unl(bar);await free(M,2);rain(ctr.x,ctr.z,18);UI.confetti(60)},
     /* Thử thách 2: sút bóng vào khung thành có đáp án đúng */
     async goal(ctr){say('Chạm vào khung thành có đáp án đúng để sút bóng nhé!');banner('Chạm vào khung thành đúng để sút!','tip',1900);await wait(1.7);const B=S.put(ball3(),ctr.x+1.5,ctr.z+.2,.95);const b={x:ctr.x+1.5,z:ctr.z+.2,vx:0,vz:0,y:0,vy:0};S.unst=()=>{b.x=ctr.x+1.5;b.z=ctr.z+.2;b.vx=b.vz=0};const n=first?1:2;
       for(let r=0;r<n;r++){const q=advQ(r%2&&P.focus!='m'?'e':'m');let done=0,ck=S.T+.8,aim=null,lk=S.T;const set=start(q,(o,i,m)=>{const x=ctr.x+(i-(m-1)/2)*(cam.aspect<.8?2.15:m>3?2.2:2.7),z=ctr.z-3,G=S.put(goal3(CUBE[i]),x,z,cam.aspect<.8?.82:m>3?.92:1.05);G.v=o;const lb=label(o,`cb k${i} ${q.en?'en':''} ${/<svg/.test(o)?'pic':''}`,()=>[x,2.35,z],()=>{idle=0;aim=it_;go(b.x+(b.x-x)*.12,b.z+.75);h.kick=1});lb.edge=1;const it_={A:G,lb,v:o,x,z,drop(){unl(lb);G.g.scale.y=.12;if(aim===it_)aim=null}};return it_});
