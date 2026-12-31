@@ -2,7 +2,7 @@
    Mỗi file có mã băm nội dung. Bản mới chỉ tải những file có mã đã đổi, phần còn lại dùng lại từ máy.
    Danh sách bên dưới do tools/cap-nhat.py ghi, không sửa tay. */
 /*DANH-SACH*/const CORE={
- "index.html": "40c8c640ea",
+ "index.html": "7bb99ebb43",
  "manifest.webmanifest": "b26125a21e",
  "css/fonts.css": "79bfbcf265",
  "css/style.css": "25fda370ec",
@@ -11,7 +11,7 @@
  "js/art.js": "a05712f313",
  "js/audio.js": "5bfafae81d",
  "js/battle.js": "7c7eb9aa34",
- "js/cau-hinh.js": "a817fdb6d8",
+ "js/cau-hinh.js": "c57fb657c9",
  "js/core.js": "f72e166bba",
  "js/data_en.js": "6e7bc37f38",
  "js/e7_data.js": "e748e47dda",
@@ -30,10 +30,10 @@
  "js/khoi3.js": "ae1b69cfd2",
  "js/lib/three.min.js": "e2ffd4dfc1",
  "js/loader.js": "1636c197bf",
- "js/main.js": "b877237cee",
+ "js/main.js": "6d502d2bb5",
  "js/mam.js": "c53259d86d",
  "js/math.js": "4a1887b895",
- "js/nam-hoc.js": "1045905677",
+ "js/nam-hoc.js": "b7ddc56c4b",
  "js/nhac.js": "01b6c6e28f",
  "js/san.js": "d3e5ce56d6",
  "js/sd_data.js": "b131f2f55b",
