@@ -15,7 +15,7 @@ function lenLop(p){const l=lopOf(p),cu=p.lop;p.age=clamp(tuoi(p),4,14);p.lop=l;i
    Trang tự mở được file này, nên mã hóa chỉ để năm sinh không nằm lộ trong mã nguồn; không ghi tên thật ở đây */
 const Nha={d:null,
   async load(){try{const u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),e=u(CFG_ENC),q=await crypto.subtle.importKey('raw',u(CFG_K),'AES-GCM',false,['decrypt']);this.d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:e.slice(0,12)},q,e.slice(12))))}catch(e){return false}
-    if(/#khoa=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);try{localStorage.removeItem('daolumi.khoa')}catch(e){}this.ap();return true},
+    if(/#khoa=/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search);try{localStorage.removeItem('daolumi.khoa')}catch(e){}this.ap();return true},
   nm:s=>String(s||'').trim().toLowerCase(),
   tim(n){return this.d?.be.find(x=>this.nm(x.n)==this.nm(n))},
   cua(p){return this.tim(p.fam||p.name)},
