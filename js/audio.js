@@ -26,7 +26,11 @@ const Snd={ctx:null,
   stop(){clearInterval(this._m)},
 };
 /* Giọng thu sẵn (CLIPS) dùng trước; thiếu thì nhờ giọng của máy */
-const Voice={en:null,vi:null,K:{},src:[],
+const Voice={en:null,vi:null,K:{},S:{},vs:'vi8',cham:0,src:[],
+  /* chọn bộ giọng tiếng Việt; câu nào bộ đó chưa có thì mượn giọng khác */
+  use(v,sl=0){this.vs=v=v||'vi8';this.cham=sl||0;const S=this.S;this.K.en=S.en;if(v=='may'&&this.vi)this.K.vi={};else{const A=['vi3','vi4','vi8'].filter(k=>S[k]&&k!=v);this.K.vi=A.length||S[v]?Object.assign({},...A.map(k=>S[k]),S[v]):undefined}},
+  /* đọc chậm lại mà không làm trầm giọng: chồng các khung ngắn ở vị trí khớp sóng nhất */
+  slow(b,r=1.2){const x=b.getChannelData(0),sr=b.sampleRate,F=sr*.04|0,H=F>>1,W=sr*.008|0,N=Math.floor(x.length*r),y=new Float32Array(N+F),w=new Float32Array(F);for(let i=0;i<F;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/F);let pv=0;for(let o=0;o+F<N;o+=H){let p=Math.round(o/r);if(o){const q=pv+H;let bs=0,bc=-1e9;for(let d=-W;d<=W;d+=2){const s=p+d;if(s<0||s+H>=x.length)continue;let c=0;for(let i=0;i<H;i+=4)c+=x[s+i]*x[q+i];if(c>bc){bc=c;bs=d}}p+=bs}if(p<0||p+F>=x.length)break;for(let i=0;i<F;i++)y[o+i]+=x[p+i]*w[i];pv=p}const z=Snd.ctx.createBuffer(1,N,sr);z.copyToChannel(y.subarray(0,N),0);return z},
   norm(t){return String(t).toLowerCase().replace(/[.,!?;:"“”()…]/g,' ').replace(/−/g,'-').replace(/\s+/g,' ').trim()},
   init(){if(!('speechSynthesis'in window))return;const f=()=>{const v=speechSynthesis.getVoices();const e=v.filter(x=>/^en/i.test(x.lang));this.en=e.find(x=>/natural|neural|premium|enhanced/i.test(x.name)&&/en.(US|GB)/i.test(x.lang))||e.find(x=>/Google US|Samantha|Aria|Jenny|Zira/i.test(x.name))||e.find(x=>/en.US/i.test(x.lang))||e[0]||null;this.vi=v.find(x=>/^vi/i.test(x.lang)&&/natural/i.test(x.name))||v.find(x=>/^vi/i.test(x.lang))||null};f();speechSynthesis.addEventListener?.('voiceschanged',f)},
   /* tách câu thành các đoạn đã thu, ưu tiên đoạn dài nhất */
@@ -34,7 +38,7 @@ const Voice={en:null,vi:null,K:{},src:[],
   can(t,l='en'){return !!Store.db.set.voice&&(!!this.parts(t,l)||!!this[l])},
   canEN(){return !!Store.db.set.voice&&(!!this.K.en||!!this.en)},canVI(){return !!Store.db.set.voice&&(!!this.K.vi||!!this.vi)},
   say(t,lang='en',rate){this.stop();if(!t||!Store.db.set.voice)return;const p=this.parts(t,lang);if(p&&Snd.ctx)return this.clips(p,lang);const v=this[lang];if(!v)return;try{const u=new SpeechSynthesisUtterance(String(t).replace(/_+/g,' '));u.voice=v;u.lang=v.lang;u.rate=rate||(lang=='en'?(P&&P.e.th<3?.78:.9):.95);speechSynthesis.speak(u)}catch(e){}},
-  buf:{},async load(k,l){const id=l+k;if(this.buf[id])return this.buf[id];let z=this.K[l][k];let a;if(Array.isArray(z))a={buffer:await TGT.clip(z)};/* bản web: giọng đọc chia gói, cần tới đâu tải tới đó */else{const b=atob(z);a=new Uint8Array(b.length);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i)}const d=await Snd.ctx.decodeAudioData(a.buffer);this.buf[id]=d;const ks=Object.keys(this.buf);if(ks.length>50)delete this.buf[ks[0]];return d},
+  buf:{},async load(k,l){const id=(l=='vi'?this.vs+this.cham:l)+k;if(this.buf[id])return this.buf[id];let z=this.K[l][k];let a;if(Array.isArray(z))a={buffer:await TGT.clip(z)};/* bản web: giọng đọc chia gói, cần tới đâu tải tới đó */else{const b=atob(z);a=new Uint8Array(b.length);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i)}let d=await Snd.ctx.decodeAudioData(a.buffer);if(l=='vi'&&this.cham)d=this.slow(d);this.buf[id]=d;const ks=Object.keys(this.buf);if(ks.length>50)delete this.buf[ks[0]];return d},
   async clips(p,l){const id=this.id=(this.id||0)+1;try{const B=await Promise.all(p.map(k=>this.load(k,l)));if(id!=this.id)return;let t=Snd.ctx.currentTime+.03;Snd.mg?.gain.setTargetAtTime(.16,t,.05);for(const b of B){const s=Snd.ctx.createBufferSource();s.buffer=b;s.connect(Snd.ctx.destination);s.start(t);this.src.push(s);t+=b.duration+(l=='vi'?.13:-.05)}clearTimeout(this.dk);this.dk=setTimeout(()=>Snd.mg?.gain.setTargetAtTime(.5,Snd.ctx.currentTime,.2),(t-Snd.ctx.currentTime)*1000)}catch(e){}},
   stop(){this.id=(this.id||0)+1;this.src.forEach(s=>{try{s.stop()}catch(e){}});this.src=[];Snd.mg?.gain.setTargetAtTime(.5,Snd.ctx.currentTime,.2);try{window.speechSynthesis?.cancel()}catch(e){}},
 };

@@ -173,6 +173,9 @@ G3.shot=function(key){const[k,a,b,c,d,e]=key.split(':');if(!this.tr){this.tr=new
   if(k=='p'){o=pet3(a,+b,{hat:d||'',shiny:e=='1'});o.mood(c||'happy');o.tick(0,.6);o.g.rotation.y=-.38;cam.position.set(0,2.2,(d||+b>1?10.2:9));cam.lookAt(0,d||+b>1?1.85:1.6,0)}
   else if(k=='f'){o=foe3(+a,b=='1');o.mood(c||'');if(c=='clean')o.clean();o.tick(0,.6);o.g.rotation.y=b=='1'?0:-.2;cam.position.set(0,2.1,b=='1'?11.4:9.4);cam.lookAt(0,b=='1'?2:1.55,0)}
   else if(k=='k'){o=hero3(+a);o.tick(0,.6);o.mood('joy');noOut(o.g);o.g.rotation.y=-.3;cam.position.set(0,1.7,6.6);cam.lookAt(0,1.3,0)}
+  else if(k=='q'){o=kman(a);o.tick(0,.6);o.mood('joy');o.aL.rotation.set(-.5,0,-.25);o.aR.rotation.set(-2.7,0,.35);noOut(o.g);o.g.rotation.y=-.35;cam.position.set(0,1.6,6.4);cam.lookAt(0,1.12,0)}
+  else if(k=='x'){o=kcar(a);o.tick(0,.6);noOut(o.g);o.g.rotation.y=2.55;cam.position.set(0,2.5,6.6);cam.lookAt(0,.5,0)}
+  else if(k=='g'){o=kCover(a);cam.position.set(0,2.2,8.4);cam.lookAt(0,1.45,0)}
   else if(k=='e'){o={g:egg3(a,b=='1')};cam.position.set(0,1.6,6.2);cam.lookAt(0,1.12,0)}
   else if(k=='d'){o={g:decor3(a)};const bg=['castle','ferris-wheel','carousel-horse','roller-coaster','hut'].includes(a)?1.38:1;cam.position.set(2.2*bg,3*bg,7.4*bg);cam.lookAt(0,bg>1?1.5:1.05,0)}
-  sc.add(o.g);this.tr.render(sc,cam);U.fog.value=fg;U.soft.value=sf;U.amb.value=am;const u=document.createElement('canvas');u.width=256;u.height=270;u.getContext('2d').drawImage(this.tr.domElement,0,0);sc.traverse(x=>{if(x.geometry&&!x.geometry.keep)x.geometry.dispose()});return u};
+  sc.add(o.g);this.tr.render(sc,cam);U.fog.value=fg;U.soft.value=sf;U.amb.value=am;const u=document.createElement('canvas');u.width=this.tr.domElement.width;u.height=this.tr.domElement.height;u.getContext('2d').drawImage(this.tr.domElement,0,0);sc.traverse(x=>{if(x.geometry&&!x.geometry.keep)x.geometry.dispose()});return u};

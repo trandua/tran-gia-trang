@@ -4,6 +4,7 @@ const R=n=>Math.floor(Math.random()*n), RI=(a,b)=>a+R(b-a+1), pick=a=>a[R(a.leng
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap1=s=>s[0].toUpperCase()+s.slice(1);
 const rng=(a,b)=>[...Array(Math.max(0,b-a+1))].map((_,i)=>a+i);
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const NB='\u202f';
@@ -41,7 +42,10 @@ function fixPlayer(p){
   for(const k in o.sk){const t=o.sk[k];if(!t||typeof t!='object'){delete o.sk[k];continue}t.o=num(t.o,0,-2,1.2);t.n=num(t.n,0,0);t.box=num(t.box,0,0,6);t.due=num(t.due,0);t.h=arr(t.h)}
   for(const k in o.wd)if(!o.wd[k]||typeof o.wd[k]!='object')delete o.wd[k];
   o.adv={st:0,...obj(p.adv)};o.adv.st=num(o.adv.st,0,0)|0;o.hero=num(p.hero,-1,-1,5)|0;o.coins=num(p.coins,60,0);o.shards=num(p.shards,0,0);o.eggs=num(p.eggs,0,0);o.tower=num(p.tower,0,0);o.wins=num(p.wins,0,0);o.placed=num(p.placed,0,0);o.streak=num(p.streak,0,0);o.cap=num(p.cap,0,0);
+  if(Array.isArray(p.hoc))o.hoc=p.hoc.filter(x=>typeof x=='string').slice(0,8);else{const f=typeof FAM!='undefined'&&FAM.find(x=>x.n.toLowerCase()==o.name.trim().toLowerCase());if(f){o.hoc=[...f.hoc];if(o.g==null)o.g=f.g}else delete o.hoc}
+  o.e7=p.e7&&typeof p.e7=='object'?{t:obj(p.e7.t)}:{t:{}};if(!['khoi','xinh'].includes(o.kieu))o.kieu=(o.g??[0,1,0,1,0,1][num(p.hero,-1,-1,5)|0]??1)===0?'khoi':'xinh';
   o.focus=['m','e'].includes(p.focus)?p.focus:'both';
+  o.v={th:num(p.v?.th,TV_ST[clamp(age-4,0,10)],0,10.4),n:num(p.v?.n,0,0)};
   o.s={th:num(p.s?.th,5,0,10.4),n:num(p.s?.n,0,0)};if(p.sd)o.sd={t:obj(p.sd.t),q:obj(p.sd.q)};else delete o.sd;
   o.by=num(p.by,(+String(o.created).slice(0,4)||new Date().getFullYear())-age,1990,2100)|0;if(p.full)o.full=String(p.full).slice(0,30);
   const ids=new Set();o.pets=arr(p.pets).filter(x=>x&&PETS[x.s]&&!ids.has(x.s)&&ids.add(x.s)).map(x=>({...x,lv:num(x.lv,1,1,99),xp:num(x.xp,0,0)}));

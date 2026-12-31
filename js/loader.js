@@ -9,7 +9,9 @@ const TGT={
     document.getElementById('icons').innerHTML=(await (await get(L.icons)).text()).replace(/^<svg[^>]*>|<\/svg>\s*$/g,'');
   })(),
   /* mục lục: mỗi gói gồm danh sách câu và độ dài từng đoạn mp3 */
-  async voice(){const M=await TGT_VOICE;for(const l in M){const K={};M[l].forEach(p=>{let o=0;p.k.split('|').forEach((k,i)=>{K[k]=[p.f+'?h='+p.h,o,p.n[i]];o+=p.n[i]})});Voice.K[l]=K}this.packs=Object.values(M).flat().map(p=>[p.f+'?h='+p.h,p.n.reduce((a,b)=>a+b,0)])},
+  async voice(){const M=await TGT_VOICE;for(const l in M){const K={};M[l].forEach(p=>{let o=0;p.k.split('|').forEach((k,i)=>{K[k]=[p.f+'?h='+p.h,o,p.n[i]];o+=p.n[i]})});Voice.S[l]=K}this.PK=Object.entries(M).flatMap(([l,G])=>G.map(p=>[p.f+'?h='+p.h,p.n.reduce((a,b)=>a+b,0),l]));Voice.use(P?P.vo:Store.db.set.vo||'vi8',P?.cham)},
+  /* chỉ tính tiếng Anh và giọng đang dùng */
+  get packs(){return this.PK&&this.PK.filter(p=>p[2]=='en'||Store.db.players.some(q=>(q.vo||'vi8')==p[2]))},
   pk:{},clip([u,o,n]){const P_=this.pk;P_[u]=P_[u]||fetch(u).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{delete P_[u];throw e});return P_[u].then(b=>b.slice(o,o+n))},
   /* tải trọn giọng đọc để chơi không cần mạng */
   async have(){const c=await caches.open('tran-gia-trang'),S=new Set((await c.keys()).map(r=>r.url));return this.packs.filter(([u])=>S.has(new URL(u,location.href).href))},

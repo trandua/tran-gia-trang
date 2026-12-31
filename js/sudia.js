@@ -14,7 +14,7 @@ function sdPage(){
     <p style="margin:4px 0 12px">${lop>7?'Hiện có bài của lớp 6 và lớp 7, rất hợp để ôn lại phần nền.':'Mỗi bài vài thẻ ngắn rồi trả lời câu hỏi. Đã học '+done.length+'/'+SD.length+' bài.'}</p>
     ${next?`<button class="card sdn" data-t="${next.id}">${ic(next.ic)}<span><small>${done.length?'Học tiếp':'Bắt đầu từ đây'}</small><b>${next.n}</b></span><i class="btn sm">Học</i></button>`:''}
     <div class="cards sdg"><button class="card hot" data-g="mix">${ic('light-bulb','h')}<b>Ôn tổng hợp</b><small>${done.length?due.length?due.length+' bài cần ôn':'10 câu trộn':'Học một bài trước nhé'}</small></button><button class="card hot" data-g="line">${ic('hourglass-done','h')}<b>Dòng thời gian</b><small>Xếp sự kiện theo thứ tự</small></button><button class="card hot" data-g="map">${ic('world-map','h')}<b>Tìm trên bản đồ</b><small>Châu lục, đại dương, địa danh</small></button></div>
-    ${Object.entries(SD_G).map(([k,n])=>`<h3 class="sdh">${n}</h3><div class="sdl">${SD.filter(t=>t.k==k).map(row).join('')}</div>`).join('')}</div></div>${hud()}${nav('sd')}`);bindNav(a);
+    ${Object.entries(SD_G).map(([k,n])=>`<h3 class="sdh">${n}</h3><div class="sdl">${SD.filter(t=>t.k==k).map(row).join('')}</div>`).join('')}</div></div>${hud()}${nav('hoc')}`);bindNav(a);
   a.addEventListener('click',e=>{const t=e.target.closest('[data-t]'),g=e.target.closest('[data-g]');if(!t&&!g)return;Snd.play('tap');if(t)return sdLearn(sdT(t.dataset.t));if(g.dataset.g=='mix'){if(!done.length)return UI.toast('Bạn học một bài trước rồi quay lại ôn nhé!');return sdMix()}g.dataset.g=='line'?sdLine():sdMapGame()},{signal:UI.sig()});
 }
 /* khung chung: nút quay lại, thanh tiến độ */
