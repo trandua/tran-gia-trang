@@ -2,16 +2,17 @@
    Mỗi file có mã băm nội dung. Bản mới chỉ tải những file có mã đã đổi, phần còn lại dùng lại từ máy.
    Danh sách bên dưới do tools/cap-nhat.py ghi, không sửa tay. */
 /*DANH-SACH*/const CORE={
- "index.html": "2e450503d8",
+ "index.html": "40c8c640ea",
  "manifest.webmanifest": "b26125a21e",
  "css/fonts.css": "79bfbcf265",
- "css/style.css": "7216a8365a",
- "js/adv.js": "a12ee62c23",
+ "css/style.css": "25fda370ec",
+ "js/adv.js": "ac9520c0a7",
  "js/adv3.js": "c4f59421b1",
  "js/art.js": "a05712f313",
  "js/audio.js": "5bfafae81d",
  "js/battle.js": "7c7eb9aa34",
- "js/core.js": "622305b32e",
+ "js/cau-hinh.js": "a817fdb6d8",
+ "js/core.js": "f72e166bba",
  "js/data_en.js": "6e7bc37f38",
  "js/e7_data.js": "e748e47dda",
  "js/english.js": "8abaed874c",
@@ -22,16 +23,19 @@
  "js/g3models.js": "45d6bafd7d",
  "js/g3scenes.js": "12f8961f6a",
  "js/games.js": "fdc2007def",
- "js/ghep.js": "2446739615",
- "js/hoc.js": "6445dede80",
- "js/khoi.js": "ff4746d15e",
+ "js/ghep.js": "eb488a1655",
+ "js/hoc.js": "45154253ee",
+ "js/khoi.js": "0c591ec303",
  "js/khoi2.js": "7c807b313a",
+ "js/khoi3.js": "ae1b69cfd2",
  "js/lib/three.min.js": "e2ffd4dfc1",
  "js/loader.js": "1636c197bf",
- "js/main.js": "e5abd75433",
+ "js/main.js": "b877237cee",
+ "js/mam.js": "c53259d86d",
  "js/math.js": "4a1887b895",
+ "js/nam-hoc.js": "1045905677",
  "js/nhac.js": "01b6c6e28f",
- "js/san.js": "4ef2d869bd",
+ "js/san.js": "d3e5ce56d6",
  "js/sd_data.js": "b131f2f55b",
  "js/sd_map.js": "e2e4714595",
  "js/sudia.js": "fd89976155",
@@ -39,7 +43,7 @@
  "js/ui.js": "43a843c5de",
  "js/ve.js": "5277a175c9",
  "js/viet.js": "81b7345aa1",
- "js/vo.js": "27947970c5",
+ "js/vo.js": "64e0b0882d",
  "fonts/baloo-2-latin.woff2": "082633fe67",
  "fonts/baloo-2-vietnamese.woff2": "eee88417ea",
  "fonts/nunito-latin.woff2": "392ceb65b7",
@@ -47,7 +51,7 @@
  "img/icon-192.png": "35dc34e0f2",
  "img/icon-512.png": "aca7429368",
  "img/icons.svg": "61f17a4559",
- "voice/muc-luc.json": "8892623022"
+ "voice/muc-luc.json": "1905643b90"
 },VOICE={
  "voice/en-01.bin": "e5b9e56fc3",
  "voice/en-02.bin": "15b345efab",
@@ -142,7 +146,7 @@
  "voice/vi3-71.bin": "1074d7b8c1",
  "voice/vi3-72.bin": "fd8ebd243b",
  "voice/vi3-73.bin": "806fce61f7",
- "voice/vi3-74.bin": "6ab8d1a609",
+ "voice/vi3-74.bin": "88fbe80aad",
  "voice/vi4-01.bin": "e6a0878192",
  "voice/vi4-02.bin": "8b893b2d4d",
  "voice/vi4-03.bin": "fe1068a053",
@@ -225,7 +229,8 @@
  "voice/vi4-80.bin": "6ac2a928e0",
  "voice/vi4-81.bin": "a0b4c7cfae",
  "voice/vi4-82.bin": "681ddbc5ba",
- "voice/vi4-83.bin": "42ac97569a",
+ "voice/vi4-83.bin": "e8b6b2c27a",
+ "voice/vi4-84.bin": "69ef756868",
  "voice/vi8-01.bin": "c26d60e448",
  "voice/vi8-02.bin": "36148fc9b8",
  "voice/vi8-03.bin": "8b99d8081d",
@@ -305,7 +310,8 @@
  "voice/vi8-77.bin": "1a03fd9726",
  "voice/vi8-78.bin": "f98d0d3d4f",
  "voice/vi8-79.bin": "7518943580",
- "voice/vi8-80.bin": "3d727a992d"
+ "voice/vi8-80.bin": "b048b3fba6",
+ "voice/vi8-81.bin": "a5cf324227"
 };/*HET*/
 const C='tran-gia-trang',ALL={...CORE,...VOICE},key=p=>new URL(p+'?h='+ALL[p],registration.scope).href;
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,5).map(x=>x.toString(16).padStart(2,'0')).join('');

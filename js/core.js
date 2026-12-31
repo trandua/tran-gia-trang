@@ -34,7 +34,7 @@ function newPlayer(name,age){
 const num=(x,d,a=-1e9,b=1e9)=>Number.isFinite(x)?clamp(x,a,b):d, obj=x=>x&&typeof x=='object'&&!Array.isArray(x)?x:{}, arr=x=>Array.isArray(x)?x:[];
 function fixPlayer(p){
   if(!p||typeof p!='object')return null;
-  const age=num(+p.age,7,4,14),st=clamp(age-4,0,10);
+  const Y=new Date().getFullYear(),by=num(p.by,Y-num(+p.age,7,1,14),1990,2100)|0,age=clamp(Y-by,4,14),st=clamp(age-4,0,10);/* tuổi luôn tính từ năm sinh */
   const o={streak:0,lastDay:null,quests:null,...p,id:String(p.id||Date.now().toString(36)+R(1e5)),name:String(p.name||'Bạn nhỏ').slice(0,24),age,created:p.created||today()};
   o.m={th:num(p.m?.th,clamp(st-(age>11?1.9:age>6?1.2:.8),0,10),0,10.4),n:num(p.m?.n,0,0)};o.e={th:num(p.e?.th,clamp((st-1.4)*.55,0,8),0,10.4),n:num(p.e?.n,0,0)};
   for(const k of['sk','wd','stars','items','days','taught','seen','best','hats','badges','extra'])o[k]=obj(p[k]);
@@ -47,13 +47,14 @@ function fixPlayer(p){
   o.focus=['m','e'].includes(p.focus)?p.focus:'both';
   o.v={th:num(p.v?.th,TV_ST[clamp(age-4,0,10)],0,10.4),n:num(p.v?.n,0,0)};
   o.s={th:num(p.s?.th,5,0,10.4),n:num(p.s?.n,0,0)};if(p.sd)o.sd={t:obj(p.sd.t),q:obj(p.sd.q)};else delete o.sd;
-  o.by=num(p.by,(+String(o.created).slice(0,4)||new Date().getFullYear())-age,1990,2100)|0;if(p.full)o.full=String(p.full).slice(0,30);
+  o.by=by;if(p.full)o.full=String(p.full).slice(0,30);
   const ids=new Set();o.pets=arr(p.pets).filter(x=>x&&PETS[x.s]&&!ids.has(x.s)&&ids.add(x.s)).map(x=>({...x,lv:num(x.lv,1,1,99),xp:num(x.xp,0,0)}));
   o.team=[...new Set(arr(p.team))].filter(i=>ids.has(i)).slice(0,3);if(!o.team.length&&o.pets.length)o.team=[o.pets[0].s];
   return o;
 }
 const save=()=>Store.save();
 /* lớp đang học: vào lớp 1 năm tròn 6 tuổi, năm học mới tính từ tháng 8 */
+const tuoi=p=>new Date().getFullYear()-p.by;
 const namHoc=()=>{const d=new Date();return d.getFullYear()-(d.getMonth()<7?1:0)}, lopOf=p=>namHoc()-p.by-5, lopT=l=>l<1?'Mầm non':l>12?'Đã lớn':'Lớp '+l;
 
 /* ---------- Động cơ thích ứng ----------

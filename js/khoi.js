@@ -77,7 +77,7 @@ function kdino(){const A=new Actor('#1a1220');A.ow=.03;const c='#c43a3a',l='#ffc
 const KIM=(L,P_,o={})=>{const g=bake(L),me=new THREE.InstancedMesh(g,toon(o),P_.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();P_.forEach(([x,y,z,s=1,r=0],i)=>{M.compose(v3(x,y,z),q.setFromEuler(e.set(0,r,0)),typeof s=='number'?v3(s,s,s):v3(...s));me.setMatrixAt(i,M)});me.frustumCulled=false;return me};
 
 /* ---------- Câu hỏi dùng trong các trò khối ---------- */
-const hocSub=()=>{const r=Math.random(),h=P.hoc||[];if(P.sd&&sdDone().length&&r<.25)return's';if(h.includes('tv')&&r<.4)return'v';if((h.includes('ta')||h.includes('ta7'))&&P.focus!='m'&&r>.55)return'e';return Engine.subject()};
+const hocSub=()=>{const r=Math.random(),h=hocOf(P).slice(0,3);if(P.sd&&sdDone().length&&r<.25)return's';if(h.includes('tv')&&r<.4)return'v';if((h.includes('ta')||h.includes('ta7'))&&P.focus!='m'&&r>.55)return'e';return Engine.subject()};
 const K_BAN=new Set(['v_sx','v_hieu']);
 function kQ(n=3){let q;const mx=innerWidth<innerHeight?8:11;for(let i=0;i<30;i++){const s=hocSub();q=Engine.make({sub:s,shift:advShift()+.2,filter:x=>!ADV_BAN.has(x.id)&&!K_BAN.has(x.id)&&(x.sub!='s'||!!P.sd.t[x.id.slice(3)])});if(q&&optLen(q)<=(s=='s'?16:mx)&&strip(q.p).trim().length<110&&!q.vlong)break}
   const o=shuffle([q.a,...q.w.slice(0,n-1)]);return{q,o,k:o.indexOf(q.a)}}

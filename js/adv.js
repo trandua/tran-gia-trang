@@ -201,7 +201,7 @@ async function advEnd({st,ng,saved,nq,ok1,log}){
   await giveXp(16+s*6);await openEggs();await checkBadges();await breakCheck();P.playing=0;next=='h'?home():adventure()}
 
 /* ---------- Màn chính: một nút Chơi thật to ---------- */
-function home(){if(!G3.on)return map();if(P.kieu=='khoi')return homeK();Voice.stop();const st=advStage();Snd.music(0);
+function home(){if(mamNon(P))return mam();if(!G3.on)return map();if(P.kieu=='khoi')return homeK();Voice.stop();const st=advStage();Snd.music(0);
   const a=UI.show(`<div class="home">${hud()}<div class="hbg"><button class="btn" data-play><small>Màn ${st+1}: ${ADW[st%ADW.length].n}</small>Phiêu lưu</button></div></div>${nav('home')}`);bindNav(a);$('[data-play]',a).onclick=()=>{Snd.play('tap');adventure()};
   const S=G3.world($('.home',a),st,[{r:6.2},{}]),cam=S.cam,x=S.isle[0].x,H=S.put(hero3(P.hero||0),x-.1,1.3,.95,.12);const ps=[...new Set([...P.team,...P.pets.map(p=>p.s)])].slice(0,4).map((id,i)=>{const p=P.pets.find(q=>q.s==id);return S.put(pet3(id,stageOf(p),{hat:P.hats[id],shiny:p.sh}),x+[1.6,-1.7,2.5,-2.7][i],[1.0,.9,-.5,-.6][i],.6,[-.3,.3,-.4,.4][i])});S.put(gate3(S.AW,CUBE[st%6]),x,-5.4,1);for(let i=0;i<9;i++)S.addGem(x-3.2+i*.8,-2.6+Math.sin(i*1.3)*.5);
   let nx=1;S.tick=(dt,T)=>{S.ac.forEach((p,i)=>p.tick(dt,T+i));S.gems(dt,T,99,0,99,0,()=>0);S.amb(dt,x,0);nx-=dt;if(nx<0){nx=1.6+Math.random()*2.4;const p=pick([H,...ps]);p.mood('joy');setTimeout(()=>!S.dead&&p.mood('happy'),1300)}S.sun(x,-1);S.fz=0;U.pl.value.set(x,0,1.3);const pt=cam.aspect<.8,d=pt?12.4:9.2;cam.fov=pt?44:38;cam.updateProjectionMatrix();cam.position.set(x+Math.sin(T*.16)*1.3,pt?4.6:3.5,1.2+d);cam.lookAt(x,pt?1.1:1.25,0);S.cloud.position.z=-60}}

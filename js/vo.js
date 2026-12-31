@@ -11,7 +11,15 @@ Chạm để thả khối thật khớp!
 Kéo mảnh ghép vào đúng chỗ nhé!
 Tăng tốc!
 Về đích rồi!
+Hãy sút bóng vào ô có đáp án đúng nhé!
+Bắn vào thiên thạch có đáp án đúng!
+Đào xuống tìm kho báu nhé!
+Cho rắn ăn quả có đáp án đúng!
+Hứng viên có đáp án đúng nhé!
+Trả lời nhanh để kéo dây về phía mình nhé!
 Kỷ lục mới!
+Bé chạm vào bong bóng nhé!
+Bé giỏi quá!
 Tô theo nét chữ, bắt đầu từ chấm xanh nhé!
 Viết đẹp lắm!
 Ghép các chữ để thành tiếng nhé!
