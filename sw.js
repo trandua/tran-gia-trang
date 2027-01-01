@@ -2,10 +2,10 @@
    Mỗi file có mã băm nội dung. Bản mới chỉ tải những file có mã đã đổi, phần còn lại dùng lại từ máy.
    Danh sách bên dưới do tools/cap-nhat.py ghi, không sửa tay. */
 /*DANH-SACH*/const CORE={
- "index.html": "397f73efb1",
+ "index.html": "5afc03ede3",
  "manifest.webmanifest": "b26125a21e",
  "css/fonts.css": "79bfbcf265",
- "css/style.css": "08fd73fbc5",
+ "css/style.css": "eb64af84f9",
  "js/adv.js": "a28fd911f0",
  "js/adv3.js": "c4f59421b1",
  "js/art.js": "a05712f313",
@@ -32,9 +32,10 @@
  "js/lib/three.min.js": "e2ffd4dfc1",
  "js/loader.js": "1636c197bf",
  "js/main.js": "179d27e55b",
- "js/mam.js": "714298906c",
+ "js/mam.js": "0d20017b54",
  "js/mam2.js": "f93da323fd",
- "js/mam3.js": "30bf882805",
+ "js/mam3.js": "238db12667",
+ "js/mam4.js": "4c8d99f587",
  "js/math.js": "4a1887b895",
  "js/nam-hoc.js": "b7e645dad2",
  "js/nav.js": "e6c7261230",
@@ -47,15 +48,15 @@
  "js/ui.js": "43a843c5de",
  "js/ve.js": "5277a175c9",
  "js/viet.js": "81b7345aa1",
- "js/vo.js": "bfadf173ec",
+ "js/vo.js": "2c9be81d77",
  "fonts/baloo-2-latin.woff2": "082633fe67",
  "fonts/baloo-2-vietnamese.woff2": "eee88417ea",
  "fonts/nunito-latin.woff2": "392ceb65b7",
  "fonts/nunito-vietnamese.woff2": "2af29da8ba",
  "img/icon-192.png": "35dc34e0f2",
  "img/icon-512.png": "aca7429368",
- "img/icons.svg": "bcf3de84e0",
- "voice/muc-luc.json": "e6026d1aa0"
+ "img/icons.svg": "dd105070df",
+ "voice/muc-luc.json": "daa0206bae"
 },VOICE={
  "voice/en-01.bin": "e5b9e56fc3",
  "voice/en-02.bin": "15b345efab",
@@ -152,6 +153,9 @@
  "voice/vi3-73.bin": "806fce61f7",
  "voice/vi3-74.bin": "0b2a8cd959",
  "voice/vi3-75.bin": "983d89a889",
+ "voice/vi3-76.bin": "abb5402160",
+ "voice/vi3-77.bin": "1c7c9f12d7",
+ "voice/vi3-78.bin": "318a48c055",
  "voice/vi4-01.bin": "e6a0878192",
  "voice/vi4-02.bin": "8b893b2d4d",
  "voice/vi4-03.bin": "fe1068a053",
@@ -236,7 +240,9 @@
  "voice/vi4-82.bin": "681ddbc5ba",
  "voice/vi4-83.bin": "e8b6b2c27a",
  "voice/vi4-84.bin": "5d4c621bcb",
- "voice/vi4-85.bin": "c19ca4a0c1",
+ "voice/vi4-85.bin": "027f6eb68b",
+ "voice/vi4-86.bin": "7ee849dcb1",
+ "voice/vi4-87.bin": "3b845102fe",
  "voice/vi8-01.bin": "c26d60e448",
  "voice/vi8-02.bin": "36148fc9b8",
  "voice/vi8-03.bin": "8b99d8081d",
@@ -318,7 +324,9 @@
  "voice/vi8-79.bin": "7518943580",
  "voice/vi8-80.bin": "b048b3fba6",
  "voice/vi8-81.bin": "a19e5c70b3",
- "voice/vi8-82.bin": "9637b59c28"
+ "voice/vi8-82.bin": "99bfa7a8b1",
+ "voice/vi8-83.bin": "c7cc1cf8a2",
+ "voice/vi8-84.bin": "97c6939839"
 };/*HET*/
 const C='tran-gia-trang',ALL={...CORE,...VOICE},key=p=>new URL(p+'?h='+ALL[p],registration.scope).href;
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,5).map(x=>x.toString(16).padStart(2,'0')).join('');
