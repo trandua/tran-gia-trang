@@ -110,6 +110,40 @@ Về đến nhà rồi!
 Qua đường cẩn thận nhé!
 Câu con cá có đáp án đúng nhé!
 Đập vào bạn chuột có đáp án đúng nhé!
-Kéo rồi thả tay để bắn nhé!`.split('\n');
+Kéo rồi thả tay để bắn nhé!
+Bé nối với cái bóng nhé!
+Bé nối hai màu giống nhau nhé!
+Bé nối quả với miếng đã cắt nhé!
+Chưa phải rồi, bé thử lại nhé!
+Màu đen.
+Quả cam.
+Quả dưa hấu.
+Quả ki uy.
+Quả thanh long.
+Đi tắm cần những gì nhỉ?
+Ăn cơm cần những gì nhỉ?
+Trời lạnh cần những gì nhỉ?
+Đi ngủ cần những gì nhỉ?
+Đi học cần những gì nhỉ?
+Vòi sen.
+Xà phòng.
+Khăn tắm.
+Cái thìa.
+Cái bát.
+Cái đĩa.
+Khăn quàng.
+Găng tay.
+Áo ấm.
+Cái giường.
+Gấu bông.
+Cặp sách.
+Bút chì.
+Quyển sách.
+Bạn gái.
+Bạn trai.
+Bé nối với các bạn gái nhé!
+Bé nối với các bạn trai nhé!
+Bé nối với các con vật nhé!
+Bé nối với các loại quả nhé!`.split('\n');
 /* mọi câu tiếng Việt cần thu cho góc học */
 const tvSays=()=>{const L=[...VO];for(const c of TVCHU)L.push(`Đâu là chữ ${ONS[c]}?`,`Chữ ${ONS[c]}.`);for(const x of[...TV1,...TV2])L.push(cap1(x.f)+'.');for(const x of TV1)L.push(cap1(danh(x.w))+'.');for(const x of TV_CAU)L.push(x.s.replace('___',x.a));L.push(...TV_SX);L.push('Chọn chữ hoa đi với chữ này','Chọn chữ thường đi với chữ này','Đọc từ rồi chọn hình đúng');return[...new Set(L)]};

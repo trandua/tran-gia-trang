@@ -2,10 +2,10 @@
    Mỗi file có mã băm nội dung. Bản mới chỉ tải những file có mã đã đổi, phần còn lại dùng lại từ máy.
    Danh sách bên dưới do tools/cap-nhat.py ghi, không sửa tay. */
 /*DANH-SACH*/const CORE={
- "index.html": "2628445679",
+ "index.html": "397f73efb1",
  "manifest.webmanifest": "b26125a21e",
  "css/fonts.css": "79bfbcf265",
- "css/style.css": "16754f56ef",
+ "css/style.css": "08fd73fbc5",
  "js/adv.js": "a28fd911f0",
  "js/adv3.js": "c4f59421b1",
  "js/art.js": "a05712f313",
@@ -32,8 +32,9 @@
  "js/lib/three.min.js": "e2ffd4dfc1",
  "js/loader.js": "1636c197bf",
  "js/main.js": "179d27e55b",
- "js/mam.js": "9e3ca42c00",
+ "js/mam.js": "714298906c",
  "js/mam2.js": "f93da323fd",
+ "js/mam3.js": "30bf882805",
  "js/math.js": "4a1887b895",
  "js/nam-hoc.js": "b7e645dad2",
  "js/nav.js": "e6c7261230",
@@ -46,15 +47,15 @@
  "js/ui.js": "43a843c5de",
  "js/ve.js": "5277a175c9",
  "js/viet.js": "81b7345aa1",
- "js/vo.js": "769e89b757",
+ "js/vo.js": "bfadf173ec",
  "fonts/baloo-2-latin.woff2": "082633fe67",
  "fonts/baloo-2-vietnamese.woff2": "eee88417ea",
  "fonts/nunito-latin.woff2": "392ceb65b7",
  "fonts/nunito-vietnamese.woff2": "2af29da8ba",
  "img/icon-192.png": "35dc34e0f2",
  "img/icon-512.png": "aca7429368",
- "img/icons.svg": "88cfcfbed7",
- "voice/muc-luc.json": "30fb3549a3"
+ "img/icons.svg": "bcf3de84e0",
+ "voice/muc-luc.json": "e6026d1aa0"
 },VOICE={
  "voice/en-01.bin": "e5b9e56fc3",
  "voice/en-02.bin": "15b345efab",
@@ -150,7 +151,7 @@
  "voice/vi3-72.bin": "fd8ebd243b",
  "voice/vi3-73.bin": "806fce61f7",
  "voice/vi3-74.bin": "0b2a8cd959",
- "voice/vi3-75.bin": "39fb621f0a",
+ "voice/vi3-75.bin": "983d89a889",
  "voice/vi4-01.bin": "e6a0878192",
  "voice/vi4-02.bin": "8b893b2d4d",
  "voice/vi4-03.bin": "fe1068a053",
@@ -235,7 +236,7 @@
  "voice/vi4-82.bin": "681ddbc5ba",
  "voice/vi4-83.bin": "e8b6b2c27a",
  "voice/vi4-84.bin": "5d4c621bcb",
- "voice/vi4-85.bin": "0b2fdff125",
+ "voice/vi4-85.bin": "c19ca4a0c1",
  "voice/vi8-01.bin": "c26d60e448",
  "voice/vi8-02.bin": "36148fc9b8",
  "voice/vi8-03.bin": "8b99d8081d",
@@ -317,7 +318,7 @@
  "voice/vi8-79.bin": "7518943580",
  "voice/vi8-80.bin": "b048b3fba6",
  "voice/vi8-81.bin": "a19e5c70b3",
- "voice/vi8-82.bin": "a68deadf2e"
+ "voice/vi8-82.bin": "9637b59c28"
 };/*HET*/
 const C='tran-gia-trang',ALL={...CORE,...VOICE},key=p=>new URL(p+'?h='+ALL[p],registration.scope).href;
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,5).map(x=>x.toString(16).padStart(2,'0')).join('');
