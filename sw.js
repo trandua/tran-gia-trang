@@ -2,10 +2,10 @@
    Mỗi file có mã băm nội dung. Bản mới chỉ tải những file có mã đã đổi, phần còn lại dùng lại từ máy.
    Danh sách bên dưới do tools/cap-nhat.py ghi, không sửa tay. */
 /*DANH-SACH*/const CORE={
- "index.html": "7919ebdcdb",
+ "index.html": "2628445679",
  "manifest.webmanifest": "b26125a21e",
  "css/fonts.css": "79bfbcf265",
- "css/style.css": "25fda370ec",
+ "css/style.css": "16754f56ef",
  "js/adv.js": "a28fd911f0",
  "js/adv3.js": "c4f59421b1",
  "js/art.js": "a05712f313",
@@ -25,18 +25,20 @@
  "js/games.js": "fdc2007def",
  "js/ghep.js": "eb488a1655",
  "js/hoc.js": "45154253ee",
- "js/khoi.js": "c296c25d6e",
+ "js/khoi.js": "9aebc144bd",
  "js/khoi2.js": "7c807b313a",
  "js/khoi3.js": "ae1b69cfd2",
+ "js/khoi4.js": "0ee001b65e",
  "js/lib/three.min.js": "e2ffd4dfc1",
  "js/loader.js": "1636c197bf",
  "js/main.js": "179d27e55b",
- "js/mam.js": "c53259d86d",
+ "js/mam.js": "9e3ca42c00",
+ "js/mam2.js": "f93da323fd",
  "js/math.js": "4a1887b895",
  "js/nam-hoc.js": "b7e645dad2",
  "js/nav.js": "e6c7261230",
  "js/nhac.js": "01b6c6e28f",
- "js/san.js": "d3e5ce56d6",
+ "js/san.js": "179a828077",
  "js/sd_data.js": "b131f2f55b",
  "js/sd_map.js": "e2e4714595",
  "js/sudia.js": "fd89976155",
@@ -44,15 +46,15 @@
  "js/ui.js": "43a843c5de",
  "js/ve.js": "5277a175c9",
  "js/viet.js": "81b7345aa1",
- "js/vo.js": "64e0b0882d",
+ "js/vo.js": "769e89b757",
  "fonts/baloo-2-latin.woff2": "082633fe67",
  "fonts/baloo-2-vietnamese.woff2": "eee88417ea",
  "fonts/nunito-latin.woff2": "392ceb65b7",
  "fonts/nunito-vietnamese.woff2": "2af29da8ba",
  "img/icon-192.png": "35dc34e0f2",
  "img/icon-512.png": "aca7429368",
- "img/icons.svg": "61f17a4559",
- "voice/muc-luc.json": "1905643b90"
+ "img/icons.svg": "88cfcfbed7",
+ "voice/muc-luc.json": "30fb3549a3"
 },VOICE={
  "voice/en-01.bin": "e5b9e56fc3",
  "voice/en-02.bin": "15b345efab",
@@ -147,7 +149,8 @@
  "voice/vi3-71.bin": "1074d7b8c1",
  "voice/vi3-72.bin": "fd8ebd243b",
  "voice/vi3-73.bin": "806fce61f7",
- "voice/vi3-74.bin": "88fbe80aad",
+ "voice/vi3-74.bin": "0b2a8cd959",
+ "voice/vi3-75.bin": "39fb621f0a",
  "voice/vi4-01.bin": "e6a0878192",
  "voice/vi4-02.bin": "8b893b2d4d",
  "voice/vi4-03.bin": "fe1068a053",
@@ -231,7 +234,8 @@
  "voice/vi4-81.bin": "a0b4c7cfae",
  "voice/vi4-82.bin": "681ddbc5ba",
  "voice/vi4-83.bin": "e8b6b2c27a",
- "voice/vi4-84.bin": "69ef756868",
+ "voice/vi4-84.bin": "5d4c621bcb",
+ "voice/vi4-85.bin": "0b2fdff125",
  "voice/vi8-01.bin": "c26d60e448",
  "voice/vi8-02.bin": "36148fc9b8",
  "voice/vi8-03.bin": "8b99d8081d",
@@ -312,7 +316,8 @@
  "voice/vi8-78.bin": "f98d0d3d4f",
  "voice/vi8-79.bin": "7518943580",
  "voice/vi8-80.bin": "b048b3fba6",
- "voice/vi8-81.bin": "a5cf324227"
+ "voice/vi8-81.bin": "a19e5c70b3",
+ "voice/vi8-82.bin": "a68deadf2e"
 };/*HET*/
 const C='tran-gia-trang',ALL={...CORE,...VOICE},key=p=>new URL(p+'?h='+ALL[p],registration.scope).href;
 const sha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].slice(0,5).map(x=>x.toString(16).padStart(2,'0')).join('');

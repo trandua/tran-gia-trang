@@ -49,6 +49,67 @@ Màu tím
 Màu hồng
 Màu nâu
 Màu xám
-Màu xanh nhạt`.split('\n');
+Màu xanh nhạt
+Ú òa!
+Bé chạm để tìm bạn nhé!
+Bạn ấy đói rồi. Bé cho bạn ăn nhé!
+Ngon quá!
+Con chó kêu gâu gâu.
+Con mèo kêu meo meo.
+Con vịt kêu cạp cạp.
+Con gà kêu cục tác.
+Con bò kêu ụm bò.
+Con lợn kêu ụt ịt.
+Con chim kêu chíp chíp.
+Con ếch kêu ộp ộp.
+Bạn nào kêu gâu gâu?
+Bạn nào kêu meo meo?
+Bạn nào kêu cạp cạp?
+Bạn nào kêu cục tác?
+Bạn nào kêu ụm bò?
+Bạn nào kêu ụt ịt?
+Bạn nào kêu chíp chíp?
+Bạn nào kêu ộp ộp?
+Cái nào to?
+Cái nào nhỏ?
+Đúng rồi, cái này to!
+Đúng rồi, cái này nhỏ!
+Hình tròn
+Hình vuông
+Hình tam giác
+Hình trái tim
+Hình ngôi sao
+Bé kéo hình vào đúng chỗ nhé!
+Bạn bị lấm bẩn rồi. Bé xoa để tắm cho bạn nhé!
+Sạch quá rồi!
+Bé chạm để xếp tháp nhé!
+Tháp cao quá!
+Đổ rồi!
+Bé mời các bạn lên tàu nhé!
+Tu tu! Tàu chạy rồi!
+Mắt đâu?
+Mũi đâu?
+Miệng đâu?
+Tai đâu?
+Tay đâu?
+Chân đâu?
+Tóc đâu?
+Đây là mắt.
+Đây là mũi.
+Đây là miệng.
+Đây là tai.
+Đây là tay.
+Đây là chân.
+Đây là tóc.
+Bé chạm để ru các bạn ngủ nhé!
+Chúc ngủ ngon!
+Tìm bạn giống thế này nhé!
+Giống nhau rồi!
+Bé đưa ô tô về nhà nhé!
+Về đến nhà rồi!
+Qua đường cẩn thận nhé!
+Câu con cá có đáp án đúng nhé!
+Đập vào bạn chuột có đáp án đúng nhé!
+Kéo rồi thả tay để bắn nhé!`.split('\n');
 /* mọi câu tiếng Việt cần thu cho góc học */
 const tvSays=()=>{const L=[...VO];for(const c of TVCHU)L.push(`Đâu là chữ ${ONS[c]}?`,`Chữ ${ONS[c]}.`);for(const x of[...TV1,...TV2])L.push(cap1(x.f)+'.');for(const x of TV1)L.push(cap1(danh(x.w))+'.');for(const x of TV_CAU)L.push(x.s.replace('___',x.a));L.push(...TV_SX);L.push('Chọn chữ hoa đi với chữ này','Chọn chữ thường đi với chữ này','Đọc từ rồi chọn hình đúng');return[...new Set(L)]};

@@ -77,7 +77,9 @@ function kdino(){const A=new Actor('#1a1220');A.ow=.03;const c='#c43a3a',l='#ffc
 const KIM=(L,P_,o={})=>{const g=bake(L),me=new THREE.InstancedMesh(g,toon(o),P_.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();P_.forEach(([x,y,z,s=1,r=0],i)=>{M.compose(v3(x,y,z),q.setFromEuler(e.set(0,r,0)),typeof s=='number'?v3(s,s,s):v3(...s));me.setMatrixAt(i,M)});me.frustumCulled=false;return me};
 
 /* ---------- Câu hỏi dùng trong các trò khối ---------- */
-const hocSub=()=>{const r=Math.random(),h=hocOf(P).slice(0,3);if(P.sd&&sdDone().length&&r<.25)return's';if(h.includes('tv')&&r<.4)return'v';if((h.includes('ta')||h.includes('ta7'))&&P.focus!='m'&&r>.55)return'e';return Engine.subject()};
+/* môn cháu chọn ở Sân chơi, chỉ giữ trong ngày để hôm sau lại trộn đều các môn */
+const monChon=()=>P.mgD===today()?P.mg||'':'';
+const hocSub=()=>{const c=monChon();if(c=='m'||c=='e'||c=='v'||c=='s'&&P.sd&&sdDone().length)return c;const r=Math.random(),h=hocOf(P).slice(0,3);if(P.sd&&sdDone().length&&r<.25)return's';if(h.includes('tv')&&r<.4)return'v';if((h.includes('ta')||h.includes('ta7'))&&P.focus!='m'&&r>.55)return'e';return Engine.subject()};
 const K_BAN=new Set(['v_sx','v_hieu']);
 function kQ(n=3){let q;const mx=innerWidth<innerHeight?8:11;for(let i=0;i<30;i++){const s=hocSub();q=Engine.make({sub:s,shift:advShift()+.2,filter:x=>!ADV_BAN.has(x.id)&&!K_BAN.has(x.id)&&(x.sub!='s'||!!P.sd.t[x.id.slice(3)])});if(q&&optLen(q)<=(s=='s'?16:mx)&&strip(q.p).trim().length<110&&!q.vlong)break}
   const o=shuffle([q.a,...q.w.slice(0,n-1)]);return{q,o,k:o.indexOf(q.a)}}
@@ -110,7 +112,7 @@ function kShell(id,o={}){
   /* gắn vòng lặp vào cảnh 3D */
   K.loop=(S,f)=>{K.S=S;S.root=root;S.tick=dt=>{if(K.pause||$('#modal').classList.contains('on'))dt=0;K.T+=dt;for(const w of[...K.wait])if(K.T>=w[0]){K.wait.splice(K.wait.indexOf(w),1);w[1]()}f(dt,K.T);if(S.dead)return;S.sky.position.copy(S.cam.position);S.cam.updateMatrixWorld();const cb=K.card.classList.contains('off')?0:K.card.offsetTop+K.card.offsetHeight,W_=innerWidth,A=[];for(const l of K.L){const p=l.f();if(!p){l.e.style.visibility='hidden';continue}V.set(p[0],p[1],p[2]);const s=G3.project(V);if(s.z>1){l.e.style.visibility='hidden';continue}const k=p[3]||1;if(!l.h){l.h=l.e.offsetHeight;l.w=l.e.offsetWidth}A.push([l,s.x,Math.max(s.y,cb+l.h/2*k+4),k])}
     /* ba đáp án ở xa thì dãn ra cho khỏi che nhau, vẫn đúng thứ tự trái, giữa, phải */
-    if(A.length==3){const n=Math.max(...A.map(a=>a[0].w*a[3]))+5,m=A[1][1];if(A[1][1]-A[0][1]<n&&A[2][1]>A[0][1]){const c=clamp(m,n*1.5,W_-n*1.5);A[0][1]=c-n;A[1][1]=c;A[2][1]=c+n}}
+    if(A.length==3&&!o.roi){const n=Math.max(...A.map(a=>a[0].w*a[3]))+5,m=A[1][1];if(A[1][1]-A[0][1]<n&&A[2][1]>A[0][1]){const c=clamp(m,n*1.5,W_-n*1.5);A[0][1]=c-n;A[1][1]=c;A[2][1]=c+n}}
     for(const[l,x,y,k]of A){l.e.style.visibility='visible';l.e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${k})`}}};
   /* kết thúc: thưởng xu, kỷ lục, chơi lại */
   K.end=async(win,title,sc,unit,again)=>{if(K.over)return;K.over=true;Voice.stop();const b='k_'+id,old=P.best[b]||0,rec=sc>old;if(rec)P.best[b]=sc;const st=win?(K.n&&K.ok/K.n<.5?2:3):K.n&&K.ok/K.n>=.6?2:1,bon=6+K.ok*3+(win?12:0);const all=K.co+bon;P.coins+=all;Quests.hit('lv');dayLog().lv++;P.wins+=win?1:0;if(win&&st==3)P.shards+=1;save();Snd.play(win||rec?'win':'star');if(win||rec)UI.confetti(60);if(young()&&(win||rec))Voice.say(win?'Hoàn thành! Giỏi quá':'Kỷ lục mới!','vi');
